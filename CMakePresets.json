@@ -1,0 +1,94 @@
+{
+  "version": 10,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "debug",
+      "displayName": "Debug Build",
+      "description": "Configure for Debug build with full symbols and no optimization",
+      "generator": "Ninja",
+      "binaryDir": "build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      },
+      "installDir": "install/debug",
+      "hidden": false,
+      "environment": {}
+    },
+    {
+      "name": "release",
+      "displayName": "Release Build",
+      "description": "Configure for Release build with optimizations",
+      "generator": "Ninja",
+      "binaryDir": "build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      },
+      "installDir": "install/release",
+      "hidden": false,
+      "environment": {}
+    },
+    {
+      "name": "test",
+      "displayName": "Test Build",
+      "description": "Configure for running tests",
+      "generator": "Ninja",
+      "binaryDir": "build/test",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      },
+      "installDir": "install/test",
+      "hidden": false,
+      "environment": {}
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "displayName": "Build Debug",
+      "description": "Build the Debug configuration",
+      "jobs": 1
+    },
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "displayName": "Build Release",
+      "description": "Build the Release configuration",
+      "jobs": 1
+    },
+    {
+      "name": "test",
+      "configurePreset": "test",
+      "displayName": "Run Tests",
+      "description": "Build and run tests",
+      "jobs": 1
+    },
+    {
+      "name": "clean",
+      "displayName": "Clean Build",
+      "description": "Clean build artifacts",
+      "jobs": 1
+    },
+    {
+      "name": "clean-all",
+      "displayName": "Clean All",
+      "description": "Clean all build artifacts including bin/obj folders",
+      "jobs": 1
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "debug-tests",
+      "displayName": "Debug Tests",
+      "description": "Run tests in Debug configuration",
+      "execution": {
+        "jobs": 1
+      }
+    }
+  ]
+}

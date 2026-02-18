@@ -1,0 +1,31 @@
+{
+  "version": 10,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "user-debug",
+      "displayName": "User Debug Build",
+      "description": "User-specific debug configuration with additional options",
+      "inherits": "debug",
+      "cacheVariables": {
+        "CMAKE_VERBOSE_MAKEFILE": "ON"
+      },
+      "environment": {
+        "MY_CUSTOM_VAR": "my_value"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "user-build",
+      "displayName": "User Build",
+      "description": "User-specific build with parallel jobs",
+      "inherits": "debug",
+      "jobs": 4
+    }
+  ]
+}
